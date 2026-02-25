@@ -1,0 +1,117 @@
+/* Ancient Grimoire Theme - Azeroth Market Watch */
+
+// Colors
+$leather-dark: #1a120b;
+$leather-medium: #2b1d14;
+$parchment: #f4e4bc;
+$parchment-dark: #e8d4a2;
+$gold-metallic: #d4af37;
+$gold-bright: #ffd700;
+$dark-glow: rgba(0, 0, 0, 0.5);
+
+// Typography
+$font-fantasy: 'Cinzel', serif;
+$font-data: 'Merriweather', serif;
+
+// Global Resets
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: $leather-dark;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(43, 29, 20, 0.4) 0%, rgba(26, 18, 11, 0.9) 100%),
+    url("https://www.transparenttextures.com/patterns/black-leather.png");
+  color: $parchment;
+  font-family: $font-data;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, .fantasy-font {
+  font-family: $font-fantasy;
+  color: $gold-metallic;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  letter-spacing: 1px;
+}
+
+// Mixins & Utils
+@mixin parchment-page {
+  background: $parchment;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  color: #3b2a1a;
+  border: 4px double $gold-metallic;
+  border-radius: 4px;
+  box-shadow: 
+    0 0 20px $dark-glow,
+    inset 0 0 50px rgba(184, 134, 11, 0.2);
+  padding: 2rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 1px solid rgba(139, 69, 19, 0.2);
+    pointer-events: none;
+  }
+}
+
+.grimoire-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  width: 95%;
+}
+
+.parchment {
+  @include parchment-page;
+}
+
+// Animations
+@keyframes gold-flash {
+  0% { box-shadow: 0 0 10px $gold-metallic; }
+  50% { box-shadow: 0 0 40px $gold-bright, 0 0 60px $gold-metallic; }
+  100% { box-shadow: 0 0 10px $gold-metallic; }
+}
+
+.alert-flash {
+  animation: gold-flash 1.5s infinite ease-in-out;
+  border-color: $gold-bright !important;
+}
+
+// Buttons & Inputs
+.grimoire-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid $gold-metallic;
+  color: $gold-metallic;
+  padding: 0.5rem 1rem;
+  font-family: $font-fantasy;
+  outline: none;
+  transition: all 0.3s ease;
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+}
+
+.grimoire-button {
+  background: $leather-medium;
+  color: $gold-metallic;
+  border: 1px solid $gold-metallic;
+  padding: 0.8rem 1.5rem;
+  font-family: $font-fantasy;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+
+  &:hover {
+    background: $gold-metallic;
+    color: $leather-dark;
+    box-shadow: 0 0 15px $gold-metallic;
+  }
+}
